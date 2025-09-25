@@ -18,6 +18,7 @@
   },
   "license": "MIT",
   "author": "Brian (BMad) Madison",
+  "type": "module",
   "main": "tools/cli.js",
   "bin": {
     "bmad": "tools/bmad-npx-wrapper.js",
@@ -43,6 +44,8 @@
     "release:patch": "gh workflow run \"Manual Release\" -f version_bump=patch",
     "release:watch": "gh run watch",
     "setup:hooks": "chmod +x tools/setup-hooks.sh && ./tools/setup-hooks.sh",
+    "test": "jest",
+    "test:watch": "jest --watch",
     "validate": "node tools/cli.js validate",
     "version:all": "node tools/bump-all-versions.js",
     "version:all:major": "node tools/bump-all-versions.js major",
@@ -71,8 +74,26 @@
       "prettier --write"
     ]
   },
+  "jest": {
+    "collectCoverageFrom": [
+      "bmad-core/**/*.js",
+      "!bmad-core/**/*.test.js",
+      "!**/node_modules/**"
+    ],
+    "coverageReporters": [
+      "text",
+      "lcov",
+      "html"
+    ],
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/tests/**/*.js"
+    ],
+    "testTimeout": 30000
+  },
   "dependencies": {
     "@kayvan/markdown-tree-parser": "^1.6.1",
+    "axios": "^1.12.2",
     "chalk": "^4.1.2",
     "commander": "^14.0.0",
     "comment-json": "^4.2.5",

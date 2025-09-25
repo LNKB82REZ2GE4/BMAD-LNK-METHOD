@@ -52,6 +52,23 @@ export default [
     },
   },
 
+  // Jest test files run in a Jest environment with global helpers
+  {
+    files: ['tests/**/*.js'],
+    languageOptions: {
+      globals: {
+        describe: 'readonly',
+        it: 'readonly',
+        test: 'readonly',
+        expect: 'readonly',
+        beforeAll: 'readonly',
+        beforeEach: 'readonly',
+        afterEach: 'readonly',
+        afterAll: 'readonly',
+      },
+    },
+  },
+
   // CLI/CommonJS scripts under tools/**
   {
     files: ['tools/**/*.js'],
